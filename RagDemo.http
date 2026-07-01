@@ -1,0 +1,37 @@
+@RagDemo_HostAddress = http://localhost:5018
+
+### Ask a question (RAG)
+POST {{RagDemo_HostAddress}}/api/rag/ask
+Content-Type: application/json
+
+{
+  "question": "What is the difference between Transient, Scoped, and Singleton?",
+  "topK": 3
+}
+
+### Ask about async/await
+POST {{RagDemo_HostAddress}}/api/rag/ask
+Content-Type: application/json
+
+{
+  "question": "What are common mistakes with async and await?",
+  "topK": 3
+}
+
+### Out-of-scope question
+POST {{RagDemo_HostAddress}}/api/rag/ask
+Content-Type: application/json
+
+{
+  "question": "What is the capital of the Netherlands?",
+  "topK": 3
+}
+
+### Empty question (returns 400 Bad Request)
+POST {{RagDemo_HostAddress}}/api/rag/ask
+Content-Type: application/json
+
+{
+  "question": " ",
+  "topK": 3
+}
